@@ -1,0 +1,26 @@
+@function rem($px) {
+  @return $px * 0.0625rem;
+}
+
+@mixin down($width) {
+  @media (max-width: $width) {
+    @content;
+  }
+}
+
+// Мелкая подпись
+@mixin label-style($caps: false) {
+  font-size: rem(13);
+  font-weight: 700;
+
+  @if $caps {
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+}
+
+// Рамка для блоков кода и таблиц
+%box {
+  border: 1px solid $line;
+  border-radius: $radius;
+}

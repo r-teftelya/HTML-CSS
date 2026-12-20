@@ -1,0 +1,34 @@
+@include down(900px) {
+
+  body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "side"
+      "main"
+      "footer";
+  }
+
+  body > header { position: static; height: auto; }
+  body > header nav > p { display: none; }
+
+  main,
+  body > footer { padding-left: rem(20); padding-right: rem(20); }
+
+  body > header nav {
+    ul ul { display: none; }
+    > ul { display: flex; flex-wrap: wrap; padding: 0 rem(12); }
+    a { padding: rem(6) rem(8); }
+  }
+}
+
+@include down(600px) {
+  body { font-size: rem(16); }
+  h1 { font-size: rem(26); }
+  h2 { font-size: rem(21); }
+  pre { font-size: rem(14); }
+  dd { margin-left: rem(10); }
+  #parameters > div { padding: rem(16); }
+  th, td { padding: rem(6); }
+  body > footer { flex-direction: column; }
+}

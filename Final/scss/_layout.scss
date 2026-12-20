@@ -1,0 +1,60 @@
+body {
+  display: grid;
+  grid-template-columns: $side-width minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  grid-template-areas:
+    "side main"
+    "side footer";
+  min-height: 100vh;
+}
+
+body>header {
+  grid-area: side;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  overflow-y: auto;
+  background: $side;
+  color: $side-text;
+}
+
+main,
+body>footer {
+  width: 100%;
+  max-width: rem(860);
+  padding-left: rem(48);
+  padding-right: rem(48);
+}
+
+main {
+  grid-area: main;
+  padding-top: rem(24);
+  padding-bottom: rem(24);
+}
+
+main>nav ol {
+  display: flex;
+  margin: 0 0 rem(20);
+  padding: 0;
+  list-style: none;
+  color: $muted;
+  font-size: rem(14);
+}
+
+body>footer {
+  grid-area: footer;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: rem(8) rem(24);
+  padding-top: rem(20);
+  padding-bottom: rem(32);
+  border-top: 1px solid $line;
+  color: $muted;
+  font-size: rem(14);
+
+  p {
+    margin: 0;
+  }
+}

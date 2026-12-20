@@ -1,0 +1,95 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: $page;
+  color: $text;
+  font-family: $font-main;
+  font-size: rem(17);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: $font-head;
+  line-height: 1.25;
+}
+
+h1 {
+  margin: 0 0 rem(16);
+  font-size: rem(32);
+}
+
+h2 {
+  margin: rem(40) 0 rem(12);
+  padding-bottom: rem(4);
+  border-bottom: 1px solid $line;
+  font-size: rem(24);
+}
+
+h3 {
+  margin: rem(28) 0 rem(8);
+  font-size: rem(19);
+}
+
+p {
+  margin: 0 0 rem(14);
+}
+
+a {
+  color: $accent;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+figure {
+  margin: rem(20) 0;
+}
+
+figcaption {
+  margin-top: rem(8);
+  color: $muted;
+  font-size: rem(14);
+}
+
+::selection {
+  background: $accent;
+  color: #fff;
+}
+
+// Код
+code,
+pre {
+  font-family: $font-code;
+}
+
+pre {
+  @extend %box;
+  margin: 0 0 rem(14);
+  padding: rem(12) rem(16);
+  overflow-x: auto;
+  background: $code-bg;
+  font-size: rem(15);
+  line-height: 1.5;
+}
+
+:not(pre)>code {
+  padding: 0 rem(5);
+  background: $code-bg;
+  border: 1px solid $line;
+  border-radius: $radius;
+  font-size: 0.9em;
+}

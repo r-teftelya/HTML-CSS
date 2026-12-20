@@ -1,0 +1,127 @@
+// Боковая панель
+body > header > p {
+  margin: 0;
+  padding: rem(18) rem(20);
+  background: $accent;
+  font-size: rem(18);
+  font-weight: 700;
+
+  a { color: #fff; text-decoration: none; }
+}
+
+body > header nav > p {
+  margin: 0;
+  padding: 0 rem(20) rem(4);
+  color: $side-label;
+  @include label-style(true);
+}
+
+body > header nav {
+  padding: rem(12) 0;
+
+  ul { margin: 0; padding: 0; list-style: none; }
+
+  a {
+    display: block;
+    padding: rem(6) rem(20);
+    color: $side-text;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+
+    &:hover,
+    &:focus { background: $side-hover; color: #fff; }
+  }
+
+  ul ul a { padding-left: rem(40); font-size: rem(15); }
+  > ul > li > a { font-weight: 600; }
+}
+
+main > nav li + li::before { content: "/"; margin: 0 rem(8); }
+
+h2 > a,
+h3 > a {
+  margin-left: rem(8);
+  color: $accent;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+h2:hover > a,
+h3:hover > a,
+h2 > a:focus,
+h3 > a:focus { opacity: 1; }
+
+// Внешние ссылки помечаем стрелкой
+a[href^="http"]::after { content: " ↗"; font-size: 0.85em; }
+
+// Цвет полосы берём из карты $admonition-colors
+aside {
+  margin: rem(20) 0;
+  padding: rem(12) rem(16);
+  border-left: 4px solid;
+  border-radius: 0 $radius $radius 0;
+
+  p:last-child { margin-bottom: 0; }
+}
+
+aside > p:first-child { @include label-style(true); margin-bottom: rem(4); }
+
+@each $sel, $color in $admonition-colors {
+  aside#{$sel} {
+    background: rgba($color, 0.12);
+    border-color: $color;
+
+    > p:first-child { color: $color; }
+  }
+}
+
+mark { padding: 0 rem(4); background: rgba($amber, 0.3); border-radius: $radius; color: inherit; }
+
+// Список терминов
+dt { margin-top: rem(14); font-weight: 700; }
+dd { margin: rem(2) 0 0 rem(20); }
+
+// Сворачиваемые пояснения
+details { @extend %box; margin: rem(14) 0; }
+
+summary {
+  padding: rem(8) rem(14);
+  color: $accent;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover { background: $code-bg; }
+}
+
+details[open] > summary { border-bottom: 1px solid $line; }
+details p { margin: 0; padding: rem(10) rem(14); }
+
+#parameters > div > a {
+  display: inline-block;
+  padding: rem(8) rem(18);
+  background: $accent;
+  border-radius: $radius;
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.2s;
+
+  &:hover,
+  &:focus { background: $accent-dark; }
+}
+
+// Таблица справки
+#parameters > div > div { margin-bottom: rem(16); overflow-x: auto; }
+#parameters h2 { margin-top: 0; }
+table { width: 100%; border-collapse: collapse; }
+caption { padding-bottom: rem(8); color: $muted; text-align: left; }
+
+th,
+td {
+  padding: rem(8) rem(12);
+  border-bottom: 1px solid $line;
+  text-align: left;
+}
+
+th[scope="col"] { background: $code-bg; }
+tbody tr:nth-child(even) { background: rgba(0, 0, 0, 0.02); }

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="scss/style.css">
+    <title>NEURON: первая модель</title>
+</head>
+
+<body>
+    <header id="top">
+        <p><a href="#top">Создание сомы как введение в NEURON</a></p>
+        <!-- nav: оглавление страницы со ссылками на разделы -->
+        <nav aria-label="Оглавление">
+            <p>Содержание</p>
+            <ul>
+                <li><a href="#about">О странице</a></li>
+                <li><a href="#objects">Используемые объекты</a></li>
+                <li><a href="#script">Написание скрипта</a>
+                    <ul>
+                        <li><a href="#step-1">Импорт</a></li>
+                        <li><a href="#step-2">Сома</a></li>
+                        <li><a href="#step-3">Стимул</a></li>
+                        <li><a href="#step-4">Регистрация</a></li>
+                        <li><a href="#step-5">Запуск и график</a></li>
+                    </ul>
+                </li>
+                <li><a href="#result">Результат</a></li>
+                <li><a href="#parameters">Справка по параметрам</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- хлебные крошки: используется для имитации навигации с официального сайта NEURON, функционала не планируется -->
+        <nav aria-label="Хлебные крошки">
+            <ol>
+                <li>Документация</li>
+                <li>Создание сомы</li>
+            </ol>
+        </nav>
+
+        <!-- article: урок самостоятелен, читается отдельно от остального сайта -->
+        <article>
+            <h1>Создание сомы как введение в NEURON</h1>
+
+            <!-- aside: пояснение к странице, не часть основного изложения -->
+            <aside id="about" role="note">
+                <p>Примечание</p>
+                <p>Эта неофициальная страница, вдохновлённая сайтом NEURON. Она создана, чтобы показать базовый синтаксис симулятора и в короткие сроки получить первый практический результат. Ссылка на официальную документацию находится в конце страницы</p>
+            </aside>
+
+            <!-- figure+figcaption: иллюстрация и подпись к ней -->
+            <figure>
+                <img src="img/neuron.png" width="292" height="123" alt="Нейрон">
+                <figcaption>Рис. 1. Нейрон (синее - дендриты; красное - сома, единственное, что рассматривается в этом
+                    уроке; жёлтое - аксон)</figcaption>
+            </figure>
+
+            <!-- section: самостоятельный раздел со своим заголовком -->
+            <section id="objects">
+                <h2>Используемые объекты <a href="#objects" aria-label="Ссылка на раздел">#</a></h2>
+                <dl>
+                    <dt>Section</dt>
+                    <dd>Базовая единица. Кабель с параметрами <code>L</code>, <code>diam</code>, <code>Ra</code>,
+                        <code>cm</code> и <code>nseg</code>. Положение внутри секции задаётся от 0 до 1.</dd>
+                    <dt>Механизм</dt>
+                    <dd>Каналы и их кинетика, распределённые по мембране (<code>insert</code>). Для <code>hh</code>
+                        доступны <code>gnabar_hh</code>, <code>gkbar_hh</code>, <code>gl_hh</code> и <code>el_hh</code>.
+                    </dd>
+                    <dt>Точечный процесс</dt>
+                    <dd>Источник, локализованный в точке <code>IClamp</code>, <code>ExpSyn</code>. У <code>IClamp</code>
+                        три параметра: <code>delay</code>, <code>dur</code> и <code>amp</code>.</dd>
+                </dl>
+            </section>
+
+            <section id="script">
+                <h2>Скрипт по шагам <a href="#script" aria-label="Ссылка на раздел">#</a></h2>
+                <p>Шаги выполняются подряд в одном файле.</p>
+
+                <h3 id="step-1">Шаг 1. Импорт <a href="#step-1" aria-label="Ссылка на шаг">#</a></h3>
+                <!-- pre+code: блок кода сохраняет пробелы и переносы строк, code помечает текст как программный -->
+                <pre><code>#Linux/MacOS: pip install neuron
+#Windows: https://www.neuronsimulator.org/en/latest/index.html
+from neuron import h, gui #h - доступ к объектам и функциям NEURON, gui - позволяет использовать gui NEURON
+h.load_file("stdrun.hoc") # finitialize, continuerun, run. Подробности далее</code></pre>
+
+                <h3 id="step-2">Шаг 2. Сома <a href="#step-2" aria-label="Ссылка на шаг">#</a></h3>
+                <pre><code>soma = h.Section(name="soma")
+soma.L = soma.diam = 20 #мкм
+soma.insert("hh") #Ходжкин-Хаксли</code></pre>
+
+                <aside>
+                    <p>Важно</p>
+                    <p>В NEURON <code>h.celsius</code> по умолчанию равен <mark>6,3 градуса Цельсия</mark>
+                        <!-- mark: выделяет значение, на которое нужно обратить внимание -->: это температура опытов
+                        Ходжкина и Хаксли на гигантском аксоне кальмара, для неё подобраны кинетики <code>hh</code>.
+                        Обычно значение нужно задавать явно.</p>
+                </aside>
+
+                <!-- figure+figcaption: фотография к пояснению, подпись -->
+                <figure>
+                    <img src="img/axon-dish.jpg" width="480" height="416" loading="lazy"
+                        alt="Аксон кальмара в чашке Петри">
+                    <figcaption>Рис. 2. Аксон кальмара в чашке и стеклянная микропипетка (электрод)</figcaption>
+                </figure>
+
+                <h3 id="step-3">Шаг 3. Стимул <a href="#step-3" aria-label="Ссылка на шаг">#</a></h3>
+                <pre><code>stim = h.IClamp(soma(0.5)) #стимул в центре сомы
+stim.delay = 5 #мс
+stim.dur = 1 #мс
+stim.amp = 0.1 #нА</code></pre>
+
+                <h3 id="step-4">Шаг 4. Регистрация <a href="#step-4" aria-label="Ссылка на шаг">#</a></h3>
+                <pre><code>v = h.Vector().record(soma(0.5)._ref_v)
+t = h.Vector().record(h._ref_t)</code></pre>
+
+                <h3 id="step-5">Шаг 5. Инициализация и графическая репрезентация <a href="#step-5"
+                        aria-label="Ссылка на шаг">#</a></h3>
+                <pre><code>h.finitialize(-65) #мВ
+h.continuerun(40) #мс
+g = h.Graph() #окно графика NEURON
+v.plot(g, t) #V(t):по оси x время t
+g.exec_menu("View = plot") #Подогнать оси под график
+input() #держим окно открытым</code></pre>
+
+                <details>
+                    <summary>Смысл finitialize и continuerun</summary>
+                    <p><code>finitialize(v)</code> задаёт начальный потенциал, переводит переменные состояния каналов
+                        (<code>m</code>, <code>h</code>, <code>n</code>) в стационарные для него значения.
+                        <code>continuerun(tstop)</code> - модель не будет прервана до момента <code>tstop</code> (внутреннее время симуляции, не таймер)</p>
+                </details>
+            </section>
+
+            <section id="result">
+                <h2>Результат <a href="#result" aria-label="Ссылка на раздел">#</a></h2>
+                <p>Код написан, графики выведены. Референсные значения силы тока стимула 0,1 нА и 0,02 нА соответственно.</p>
+                <!-- вкладки на radio + label: переключаются без JavaScript -->
+                <div>
+                    <input type="radio" name="tab" id="tab-1" checked>
+                    <label for="tab-1">0,1 нА</label>
+                    <input type="radio" name="tab" id="tab-2">
+                    <label for="tab-2">0,02 нА</label>
+
+                    <div>
+                        <figure>
+                            <img src="img/hh1.png" width="485" height="322" alt="График для 0,1 нА">
+                            <figcaption>Рис. 3. Надпороговый стимул: стимул достаточно сильный, чтобы спровоцировать спайк</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="img/hh2.png" width="485" height="322" alt="График для 0,02 нА">
+                            <figcaption>Рис. 4. Подпороговый стимул: стимула оказалось недостаточно для вызова спайка
+                            </figcaption>
+                        </figure>
+                    </div>
+                </div>
+                <p>Значения параметров собраны в <a href="#parameters">справке</a>.</p>
+            </section>
+            <section id="parameters" aria-labelledby="parameters-title">
+                <a href="#result" aria-label="Закрыть справку"></a>
+                <div>
+                    <h2 id="parameters-title">Справка по параметрам</h2>
+                    <div>
+                        <!-- table + caption + th scope: caption даёт название таблице, scope связывает ячейки с заголовками столбцов -->
+                        <table>
+                            <caption>Значения, используемые в уроке</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Параметр</th>
+                                    <th scope="col">Значение</th>
+                                    <th scope="col">СИ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>gnabar_hh</code></td>
+                                    <td>0,12</td>
+                                    <td>См/см²</td>
+                                </tr>
+                                <tr>
+                                    <td><code>gkbar_hh</code></td>
+                                    <td>0,036</td>
+                                    <td>См/см²</td>
+                                </tr>
+                                <tr>
+                                    <td><code>gl_hh</code></td>
+                                    <td>0,0003</td>
+                                    <td>См/см²</td>
+                                </tr>
+                                <tr>
+                                    <td><code>el_hh</code></td>
+                                    <td>−54,3</td>
+                                    <td>мВ</td>
+                                </tr>
+                                <tr>
+                                    <td><code>Ra</code></td>
+                                    <td>35,4</td>
+                                    <td>Ом·см</td>
+                                </tr>
+                                <tr>
+                                    <td><code>cm</code></td>
+                                    <td>1</td>
+                                    <td>мкФ/см²</td>
+                                </tr>
+                                <tr>
+                                    <td><code>IClamp.amp</code></td>
+                                    <td>задаётся</td>
+                                    <td>нА</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <a href="#result">Закрыть</a>
+                </div>
+            </section>
+        </article>
+    </main>
+
+    <!-- footer: о странице, первоисточник -->
+    <footer>
+        <p>АНО ПО "ИТХАБ", Найманов А.В.</p>
+        <p>
+            <a href="https://nrn.readthedocs.io/">Документация NEURON</a>
+        </p>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,27 @@
+$page: #fcfcfc;
+$text: #404040;
+$muted: #6b7075;
+$line: #e1e4e5;
+$code-bg: #f4f5f6;
+
+$side: #343131;
+$side-text: #d9d9d9;
+$side-hover: #4e4a4a;
+
+$accent: #2980b9;
+$accent-dark: #1f6a9a;
+$amber: #e0a040;
+$side-label: #55a5d9;
+
+// Цвет полосы у примечаний
+$admonition-colors: (
+  '[role="note"]': $accent,
+  ':not([role])': $amber
+);
+
+// Размеры и шрифты
+$side-width: 300px;
+$radius: 3px;
+$font-main: Lato, "Segoe UI", Roboto, Arial, sans-serif;
+$font-head: "Roboto Slab", Rockwell, Georgia, serif;
+$font-code: Consolas, "Courier New", monospace;
